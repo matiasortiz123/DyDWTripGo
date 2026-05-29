@@ -1,0 +1,1749 @@
+/* =====================================================
+   SISTEMA DE DISEÑO — Línea 60 / TripGo Metro
+   Variables CSS (Design Tokens)
+====================================================== */
+
+:root {
+  /* Paleta de colores */
+  --color-primary:        #1B365D;   /* Azul Oscuro — institucional */
+  --color-secondary:      #4A90E2;   /* Celeste — modernidad / flujo */
+  --color-accent:         #2ECC71;   /* Verde — estado operacional */
+  --color-warning:        #F39C12;   /* Amarillo — demora */
+  --color-danger:         #E74C3C;   /* Rojo — fuera de servicio */
+  --color-bg:             #FFFFFF;   /* Fondo principal */
+  --color-bg-alt:         #F5F7FA;   /* Fondo alternado */
+  --color-text:           #2C3E50;   /* Gris oscuro — lectura óptima */
+  --color-text-muted:     #6B7A8D;   /* Gris medio */
+  --color-border:         #E2E8F0;   /* Borde sutil */
+
+  /* Tipografías */
+  --font-heading:         'Inter', 'Roboto', sans-serif;
+  --font-body:            'Open Sans', Arial, sans-serif;
+  --font-mono:            'JetBrains Mono', 'Courier New', monospace;
+
+  /* Espaciado base */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   40px;
+  --space-2xl:  64px;
+
+  /* Radio de bordes */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-full: 999px;
+
+  /* Sombras */
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md:  0 4px 12px rgba(0, 0, 0, 0.10);
+  --shadow-lg:  0 8px 32px rgba(0, 0, 0, 0.14);
+
+  /* Transiciones */
+  --transition: 180ms ease;
+}
+
+/* =====================================================
+   RESET Y BASE
+====================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-primary);
+}
+
+/* Foco visible — accesibilidad */
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* =====================================================
+   HEADER / NAV
+====================================================== */
+
+.site-header {
+  background-color: var(--color-primary);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+
+.site-header .navbar {
+  padding-block: var(--space-sm);
+}
+
+/* Marca */
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background-color: var(--color-secondary);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+}
+
+.brand-badge--sm {
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-line-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+}
+
+.brand-ecosystem {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-body);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Nav links */
+.site-header .nav-link {
+  color: rgba(255, 255, 255, 0.80) !important;
+  font-weight: 600;
+  font-size: 14px;
+  padding: var(--space-xs) var(--space-sm) !important;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background-color var(--transition);
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link:focus-visible {
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Toggler mobile */
+.navbar-toggler {
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  padding: 6px 10px;
+  color: #fff;
+}
+
+.navbar-toggler svg {
+  width: 20px;
+  height: 20px;
+  stroke: #fff;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.5);
+}
+
+/* Menú mobile */
+@media (max-width: 991px) {
+  #mainNav {
+    background-color: var(--color-primary);
+    padding: var(--space-sm) 0 var(--space-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: var(--space-sm);
+  }
+}
+
+/* =====================================================
+   HERO SECTION
+====================================================== */
+
+.hero-section {
+  position: relative;
+  padding-block: var(--space-2xl);
+  color: #fff;
+  /* fallback color si no hay imagen */
+  background-color: var(--color-primary);
+  /* background-image viene del inline style en el HTML */
+  background-size: cover;
+  background-position: center 50%;
+  background-repeat: no-repeat;
+}
+
+/* Overlay oscuro encima de la foto para mantener legibilidad del texto */
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(27, 54, 93, 0.90) 0%,
+    rgba(27, 54, 93, 0.75) 55%,
+    rgba(27, 54, 93, 0.50) 100%
+  );
+  pointer-events: none;
+}
+
+/* El contenido de la hero siempre sobre el overlay */
+.hero-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-overline {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.hero-title {
+  font-size: clamp(42px, 8vw, 72px);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: var(--space-xs);
+  line-height: 1;
+}
+
+.hero-title .accent {
+  color: var(--color-secondary);
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 0;
+}
+
+/* Píldora de estado del servicio */
+.service-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.service-badge.badge-operational {
+  background-color: rgba(46, 204, 113, 0.15);
+  color: #2ECC71;
+  border: 1.5px solid rgba(46, 204, 113, 0.4);
+}
+
+.service-badge.badge-delayed {
+  background-color: rgba(243, 156, 18, 0.15);
+  color: #F39C12;
+  border: 1.5px solid rgba(243, 156, 18, 0.4);
+}
+
+.service-badge.badge-disrupted {
+  background-color: rgba(231, 76, 60, 0.15);
+  color: #E74C3C;
+  border: 1.5px solid rgba(231, 76, 60, 0.4);
+}
+
+/* Punto pulsante del badge */
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.3); }
+}
+
+/* Última actualización */
+.update-time {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 0;
+}
+
+.update-time svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Tarjetas métricas */
+.metric-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: background-color var(--transition);
+}
+
+.metric-card:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.metric-icon {
+  width: 20px;
+  height: 20px;
+  stroke: var(--color-secondary);
+  margin-bottom: 2px;
+}
+
+.metric-value {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* =====================================================
+   SECCIONES DE CONTENIDO
+====================================================== */
+
+.content-section {
+  padding-block: var(--space-2xl);
+}
+
+.content-section--alt {
+  background-color: var(--color-bg-alt);
+}
+
+.section-header {
+  margin-bottom: var(--space-xl);
+}
+
+.section-title {
+  font-size: clamp(22px, 3.5vw, 30px);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.section-title svg {
+  width: 26px;
+  height: 26px;
+  stroke: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: 15px;
+  margin-bottom: 0;
+}
+
+/* =====================================================
+   BOTONES PERSONALIZADOS
+====================================================== */
+
+/* Botón primario */
+.btn-primary-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background-color: var(--color-secondary);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 4px 14px rgba(74, 144, 226, 0.35);
+}
+
+.btn-primary-custom svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn-primary-custom:hover {
+  background-color: #3a7fcf;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(74, 144, 226, 0.45);
+}
+
+.btn-primary-custom:active {
+  transform: translateY(0);
+}
+
+/* Botón icono */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.btn-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-icon:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.btn-icon--light {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.btn-icon--light:hover {
+  background-color: var(--color-bg-alt);
+  color: var(--color-text);
+}
+
+/* Animación de rotación para el botón de refresh */
+.spinning svg {
+  animation: spin 0.8s linear;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* =====================================================
+   TARJETAS DE RECORRIDO
+====================================================== */
+
+.route-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  height: 100%;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition);
+}
+
+.route-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.route-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.route-card__title {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 0;
+  color: var(--color-text);
+}
+
+.route-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+.route-badge--blue {
+  background-color: rgba(74, 144, 226, 0.12);
+  color: var(--color-secondary);
+  border: 1px solid rgba(74, 144, 226, 0.3);
+}
+
+.route-badge--teal {
+  background-color: rgba(26, 188, 156, 0.12);
+  color: #1ABC9C;
+  border: 1px solid rgba(26, 188, 156, 0.3);
+}
+
+/* Lista de paradas */
+.stop-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-md);
+  position: relative;
+}
+
+/* Línea vertical conectora */
+.stop-list::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background-color: var(--color-border);
+}
+
+.stop-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  position: relative;
+}
+
+.stop-item--terminal {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.stop-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.stop-item--terminal .stop-dot {
+  border-color: var(--color-secondary);
+  background-color: var(--color-secondary);
+}
+
+.stop-dot--end {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+}
+
+.route-card__footer {
+  display: flex;
+  gap: var(--space-md);
+  font-size: 13px;
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
+}
+
+.route-card__footer svg {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+}
+
+/* =====================================================
+   SELECTOR DE TABS (Horarios)
+====================================================== */
+
+.tab-selector {
+  display: flex;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  width: fit-content;
+}
+
+.tab-btn {
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.tab-btn--active {
+  background-color: var(--color-primary);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-btn:not(.tab-btn--active):hover {
+  color: var(--color-primary);
+  background-color: var(--color-bg-alt);
+}
+
+/* =====================================================
+   TABLA DE HORARIOS
+====================================================== */
+
+.table-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+}
+
+.schedule-table thead {
+  background-color: var(--color-primary);
+}
+
+.schedule-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.schedule-table td {
+  padding: 13px 16px;
+  font-size: 14px;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.schedule-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.schedule-table tbody tr:hover {
+  background-color: rgba(74, 144, 226, 0.05);
+}
+
+/* Horarios con JetBrains Mono */
+.schedule-table code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-primary);
+  background-color: rgba(74, 144, 226, 0.08);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+/* =====================================================
+   TARJETAS DE ACCESIBILIDAD
+====================================================== */
+
+.acc-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  height: 100%;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.acc-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.acc-card__icon {
+  width: 48px;
+  height: 48px;
+  background-color: rgba(27, 54, 93, 0.07);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+}
+
+.acc-card__icon svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--color-primary);
+}
+
+.acc-card__title {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  color: var(--color-primary);
+}
+
+.acc-card__text {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin-bottom: var(--space-md);
+}
+
+.acc-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background-color: rgba(27, 54, 93, 0.07);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(27, 54, 93, 0.15);
+}
+
+/* Banner normativo */
+.acc-notice {
+  margin-top: var(--space-xl);
+  background-color: rgba(74, 144, 226, 0.06);
+  border: 1px solid rgba(74, 144, 226, 0.2);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.acc-notice svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--color-secondary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.acc-notice p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   FOOTER
+====================================================== */
+
+.site-footer {
+  background-color: var(--color-primary);
+  padding-block: var(--space-lg);
+  border-top: 3px solid var(--color-secondary);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: var(--space-xs);
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 0;
+}
+
+.footer-link {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-left: var(--space-md);
+  transition: color var(--transition);
+}
+
+.footer-link:hover {
+  color: #fff;
+}
+
+/* =====================================================
+   MODAL DE MAPA
+====================================================== */
+
+.map-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.map-modal.is-open {
+  pointer-events: all;
+  opacity: 1;
+}
+
+.map-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.map-modal__container {
+  position: relative;
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(16px);
+  transition: transform 250ms ease;
+  overflow: hidden;
+}
+
+.map-modal.is-open .map-modal__container {
+  transform: translateY(0);
+}
+
+.map-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.map-modal__title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.map-modal__title svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--color-secondary);
+}
+
+.map-modal__body {
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Placeholder del mapa */
+.map-placeholder {
+  min-height: 360px;
+  background: var(--color-bg-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.map-placeholder svg {
+  width: 40px;
+  height: 40px;
+  stroke: var(--color-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+.map-placeholder p {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-text);
+  margin-bottom: 0;
+}
+
+.map-placeholder__sub {
+  font-size: 13px;
+  color: var(--color-text-muted) !important;
+  font-weight: 400 !important;
+}
+
+/* Preview esquemática del recorrido en el modal */
+.map-route-preview {
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.map-point {
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.map-point--start {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.map-point--end {
+  background-color: var(--color-secondary);
+  color: #fff;
+}
+
+.map-point--alt {
+  background-color: #1ABC9C;
+}
+
+.map-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.map-line::before,
+.map-line::after {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 20px;
+  background-color: var(--color-border);
+}
+
+.map-line__fork {
+  display: block;
+  width: 2px;
+  height: 20px;
+  background-color: var(--color-border);
+}
+
+/* =====================================================
+   UTILIDADES EXTRA
+====================================================== */
+
+/* Skip link de accesibilidad */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-primary);
+  color: #fff;
+  padding: var(--space-sm) var(--space-md);
+  z-index: 9999;
+  border-radius: 0 0 var(--radius-sm) 0;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* =====================================================
+   RESPONSIVE — Ajustes puntuales
+====================================================== */
+
+@media (max-width: 575px) {
+  .hero-section {
+    padding-block: var(--space-xl);
+  }
+
+  .content-section {
+    padding-block: var(--space-xl);
+  }
+
+  .tab-selector {
+    width: 100%;
+  }
+
+  .tab-btn {
+    flex: 1;
+    text-align: center;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .schedule-table th,
+  .schedule-table td {
+    padding: 10px 12px;
+  }
+
+  .route-card__footer {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .acc-notice {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+}
+
+/* =====================================================
+   NODO CONSTITUCIÓN — Sub-tarjeta enriquecida
+====================================================== */
+
+/* El stop-item que contiene el nodo no muestra texto plano */
+.stop-item--node {
+  align-items: flex-start;
+  padding: 0;
+  margin-bottom: var(--space-sm);
+}
+
+/* El stop-dot del nodo se alinea al top del bloque */
+.stop-item--node > .stop-dot {
+  margin-top: 14px;
+  border-color: var(--color-secondary);
+  background-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+  flex-shrink: 0;
+}
+
+/* Sub-tarjeta principal */
+.node-card {
+  flex: 1;
+  background: linear-gradient(135deg, rgba(27, 54, 93, 0.05) 0%, rgba(74, 144, 226, 0.07) 100%);
+  border: 1.5px solid rgba(74, 144, 226, 0.25);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Encabezado: nombre + dársena + badge estado */
+.node-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.node-card__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.node-card__name svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+.node-card__darsena {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-secondary);
+  background-color: rgba(74, 144, 226, 0.1);
+  border: 1px solid rgba(74, 144, 226, 0.25);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+/* Badge de estado (Bootstrap bg-success sobrescrito levemente) */
+.node-status-badge {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-heading) !important;
+  font-size: 11px !important;
+  padding: 4px 10px !important;
+  border-radius: var(--radius-full) !important;
+  width: fit-content;
+}
+
+.node-status-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* Íconos de accesibilidad */
+.node-card__accessibility {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  padding-top: 2px;
+  border-top: 1px dashed rgba(74, 144, 226, 0.2);
+}
+
+.node-acc-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: rgba(27, 54, 93, 0.06);
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(27, 54, 93, 0.12);
+}
+
+.node-acc-item svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--color-primary);
+}
+
+/* Texto de conexiones */
+.node-card__connections {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.4;
+}
+
+.node-card__connections svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+/* Botón CTA — Mapa de Dársenas */
+.node-card__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: 9px 16px;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 13px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition), box-shadow var(--transition);
+  margin-top: 2px;
+}
+
+.node-card__cta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.node-card__cta:hover {
+  background-color: var(--color-secondary);
+  box-shadow: 0 3px 10px rgba(74, 144, 226, 0.4);
+}
+
+.node-card__cta:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* =====================================================
+   MODAL DÁRSENAS — Bootstrap modal customizado
+====================================================== */
+
+.modal-darsenas {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: none;
+}
+
+.modal-darsenas__header {
+  background-color: var(--color-primary);
+  border-bottom: none;
+  padding: var(--space-md) var(--space-lg);
+}
+
+.modal-darsenas__title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.modal-darsenas__title svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--color-secondary);
+}
+
+.modal-darsenas__body {
+  padding: 0;
+}
+
+.modal-darsenas__footer {
+  background-color: var(--color-bg-alt);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+}
+
+.modal-darsenas__note {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.modal-darsenas__note svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--color-secondary);
+}
+
+/* Placeholder del plano */
+.darsenas-placeholder {
+  min-height: 320px;
+  background-color: var(--color-bg-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+.darsenas-placeholder svg {
+  width: 36px;
+  height: 36px;
+  stroke: var(--color-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.darsenas-placeholder p {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-text);
+  margin-bottom: 0;
+}
+
+.darsenas-placeholder__sub {
+  font-size: 13px;
+  color: var(--color-text-muted) !important;
+  font-weight: 400 !important;
+}
+
+/* Grid esquemático de dársenas */
+.darsenas-grid {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.darsena-slot {
+  width: 72px;
+  height: 72px;
+  background-color: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+}
+
+.darsena-slot--active {
+  border-color: var(--color-secondary);
+  background-color: rgba(74, 144, 226, 0.07);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+}
+
+.darsena-slot__num {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.darsena-slot__label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.darsena-slot__dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.darsena-slot__dot--green {
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(46, 204, 113, 0.25);
+}
+
+/* =====================================================
+   TIMELINE DE RECORRIDO
+====================================================== */
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-md);
+  position: relative;
+}
+
+/* Línea vertical conectora de todo el timeline */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 19px;           /* centro del marker (40px / 2 - 1px) */
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-secondary), var(--color-primary));
+  z-index: 0;
+}
+
+.timeline-item {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+  padding-bottom: var(--space-lg);
+  position: relative;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Marcador circular */
+.timeline-marker {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.timeline-marker svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--color-text-muted);
+}
+
+/* Marcador de inicio — azul primario */
+.timeline-marker--primary {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.18);
+}
+
+.timeline-marker--primary svg {
+  stroke: #fff;
+}
+
+/* Marcador de fin — azul oscuro */
+.timeline-marker--end {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(27, 54, 93, 0.15);
+}
+
+.timeline-marker--end svg {
+  stroke: #fff;
+}
+
+/* Contenido de cada parada */
+.timeline-content {
+  flex: 1;
+  padding-top: 8px;
+}
+
+/* Para el nodo enriquecido, el contenido no tiene padding-top extra */
+.timeline-item--start .timeline-content {
+  padding-top: 0;
+}
+
+.timeline-stop__name {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-text);
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+
+.timeline-stop__street {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+  font-style: italic;
+}
+
+/* =====================================================
+   FOTO DE LA UNIDAD
+====================================================== */
+
+.unit-photo-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background-color: var(--color-bg-alt);
+  aspect-ratio: 4 / 3;
+}
+
+.unit-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius-lg);
+}
+
+/* Placeholder mientras no existe la imagen */
+.unit-photo__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  background: linear-gradient(135deg, var(--color-bg-alt) 0%, rgba(74, 144, 226, 0.06) 100%);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  padding: var(--space-lg);
+  color: var(--color-text-muted);
+}
+
+.unit-photo__placeholder svg {
+  width: 48px;
+  height: 48px;
+  stroke: var(--color-secondary);
+  opacity: 0.6;
+}
+
+.unit-photo__placeholder p {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-text);
+  margin-bottom: 0;
+}
+
+.unit-photo__placeholder-sub {
+  font-size: 12px;
+  color: var(--color-text-muted) !important;
+  font-weight: 400 !important;
+}
+
+.unit-photo__placeholder code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background-color: rgba(74, 144, 226, 0.08);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--color-secondary);
+}
+
+/* Badge superpuesto sobre la foto */
+.unit-photo__badge {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  background-color: rgba(27, 54, 93, 0.88);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.unit-photo__badge svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--color-secondary);
+}
+
+/* =====================================================
+   SECCIÓN MAPA INCRUSTADO
+====================================================== */
+
+.map-section {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.map-section__header {
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-alt);
+}
+
+.map-section__title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-primary);
+}
+
+.map-section__title svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--color-secondary);
+}
+
+/* Wrapper del iframe — responsivo */
+.map-embed-wrapper {
+  width: 100%;
+  height: 380px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dentro del wrapper, el iframe ocupa todo */
+.map-embed-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+/* Placeholder gris mientras no hay iframe real */
+.map-embed-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  text-align: center;
+  padding: var(--space-xl);
+  color: var(--color-text-muted);
+}
+
+.map-embed-placeholder svg {
+  width: 36px;
+  height: 36px;
+  stroke: var(--color-secondary);
+  opacity: 0.5;
+}
+
+.map-embed-placeholder p {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--color-text);
+  margin-bottom: 0;
+}
+
+.map-embed-placeholder__sub {
+  font-size: 13px;
+  color: var(--color-text-muted) !important;
+  font-weight: 400 !important;
+}
+
+.map-embed-placeholder__sub code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background-color: rgba(74, 144, 226, 0.08);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--color-secondary);
+}
+
+/* =====================================================
+   ETIQUETAS DE ZONA (CABA / Provincia)
+====================================================== */
+
+.timeline-zone-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-secondary);
+  background-color: rgba(74, 144, 226, 0.08);
+  border: 1px solid rgba(74, 144, 226, 0.2);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-md);
+  /* Desplazada al mismo nivel que el contenido (saltando el marcador de 40px + gap 16px) */
+  margin-left: 56px;
+}
+
+.timeline-zone-label svg {
+  width: 13px;
+  height: 13px;
+  stroke: var(--color-secondary);
+}
+
+.timeline-zone-label--province {
+  color: #1ABC9C;
+  background-color: rgba(26, 188, 156, 0.08);
+  border-color: rgba(26, 188, 156, 0.25);
+  margin-top: var(--space-md);
+}
+
+.timeline-zone-label--province svg {
+  stroke: #1ABC9C;
+}
+
+/* Segunda lista (Provincia) — la línea usa color teal */
+.timeline--province::before {
+  background: linear-gradient(to bottom, #1ABC9C, var(--color-primary));
+}
+
+/* Marcador especial para el límite CABA/Provincia */
+.timeline-marker--boundary {
+  background-color: rgba(243, 156, 18, 0.1);
+  border-color: #F39C12;
+}
+
+.timeline-marker--boundary svg {
+  stroke: #F39C12;
+}
+
+/* Mobile: mapa más bajo para no aplastar */
+@media (max-width: 575px) {
+  .map-embed-wrapper {
+    height: 260px;
+  }
+
+  .timeline::before {
+    left: 15px;
+  }
+
+  .timeline-marker {
+    width: 32px;
+    height: 32px;
+  }
+
+  .timeline-marker svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .unit-photo-card {
+    aspect-ratio: 16 / 9;
+  }
+}

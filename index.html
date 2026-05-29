@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Línea 60 de Colectivos de Buenos Aires — Recorridos, horarios, frecuencias y estado del servicio en tiempo real." />
+  <title>Línea 60 — TripGo Metro</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Open+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- =====================================================
+       HEADER / NAV
+  ====================================================== -->
+  <header class="site-header" role="banner">
+    <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+      <div class="container">
+
+        <!-- Marca: Línea 60 + TripGo -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#" aria-label="Inicio — Línea 60 TripGo Metro">
+          <div class="brand-badge" aria-hidden="true">60</div>
+          <div class="brand-text">
+            <span class="brand-line-name">Línea 60</span>
+            <span class="brand-ecosystem">TripGo Metro</span>
+          </div>
+        </a>
+
+        <!-- Toggle mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Abrir menú"
+        >
+          <i data-lucide="menu" aria-hidden="true"></i>
+        </button>
+
+        <!-- Links de navegación -->
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto gap-1" role="list">
+            <li class="nav-item"><a class="nav-link" href="#servicio">Estado</a></li>
+            <li class="nav-item"><a class="nav-link" href="#recorrido">Recorrido</a></li>
+            <li class="nav-item"><a class="nav-link" href="#horarios">Horarios</a></li>
+            <li class="nav-item"><a class="nav-link" href="#accesibilidad">Accesibilidad</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- =====================================================
+         HERO — Estado del servicio en tiempo real
+    ====================================================== -->
+    <section id="servicio" class="hero-section" aria-labelledby="hero-title" style="background-image: url('assets/img/colectivo60.jpg');">
+      <div class="container">
+        <div class="row align-items-center gy-4">
+
+          <div class="col-lg-7">
+            <p class="hero-overline">Centro Inteligente de Transporte</p>
+            <h1 id="hero-title" class="hero-title">Línea <span class="accent">60</span></h1>
+            <p class="hero-subtitle">Constitución · San Isidro</p>
+
+            <!-- Píldora de estado del servicio -->
+            <div class="d-flex align-items-center gap-3 flex-wrap mt-4">
+              <div
+                id="service-badge"
+                class="service-badge badge-operational"
+                role="status"
+                aria-live="polite"
+                aria-label="Estado del servicio"
+              >
+                <span class="badge-dot" aria-hidden="true"></span>
+                <span id="service-text">Servicio Normal</span>
+              </div>
+
+              <button
+                id="btn-refresh"
+                class="btn-icon"
+                aria-label="Actualizar estado del servicio"
+                title="Actualizar estado"
+              >
+                <i data-lucide="refresh-cw" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <!-- Última actualización -->
+            <p class="update-time mt-2">
+              <i data-lucide="clock" aria-hidden="true"></i>
+              Última actualización: <time id="last-updated">—</time>
+            </p>
+          </div>
+
+          <!-- Tarjetas de métricas rápidas -->
+          <div class="col-lg-5">
+            <div class="row g-3">
+              <div class="col-6">
+                <div class="metric-card" aria-label="Frecuencia actual">
+                  <i data-lucide="timer" class="metric-icon" aria-hidden="true"></i>
+                  <span class="metric-value" id="metric-freq">8</span>
+                  <span class="metric-label">min entre colectivos</span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-card" aria-label="Unidades en servicio">
+                  <i data-lucide="bus" class="metric-icon" aria-hidden="true"></i>
+                  <span class="metric-value" id="metric-units">34</span>
+                  <span class="metric-label">unidades activas</span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-card" aria-label="Próximo colectivo">
+                  <i data-lucide="map-pin" class="metric-icon" aria-hidden="true"></i>
+                  <span class="metric-value" id="metric-next">3</span>
+                  <span class="metric-label">min próximo</span>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="metric-card" aria-label="Demora estimada">
+                  <i data-lucide="alert-triangle" class="metric-icon" aria-hidden="true"></i>
+                  <span class="metric-value" id="metric-delay">0</span>
+                  <span class="metric-label">min de demora</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         RECORRIDO Y MAPA
+    ====================================================== -->
+    <section id="recorrido" class="content-section" aria-labelledby="recorrido-title">
+      <div class="container">
+
+        <div class="section-header">
+          <h2 id="recorrido-title" class="section-title">
+            <i data-lucide="route" aria-hidden="true"></i>
+            Recorrido
+          </h2>
+          <p class="section-subtitle">Constitución → San Isidro · Recorrido principal</p>
+        </div>
+
+        <div class="row g-4 align-items-start justify-content-center">
+
+          <!-- Tarjeta de recorrido con timeline -->
+          <div class="col-lg-8 col-xl-7">
+            <div class="route-card" aria-labelledby="ramal-title">
+
+              <div class="route-card__header">
+                <span class="route-badge route-badge--blue">Ramal Principal</span>
+                <h3 id="ramal-title" class="route-card__title">Constitución → San Isidro</h3>
+              </div>
+
+              <!-- ── TRAMO CABA ── -->
+              <div class="timeline-zone-label" aria-label="Tramo Ciudad de Buenos Aires">
+                <i data-lucide="building-2" aria-hidden="true"></i>
+                Ciudad de Buenos Aires
+              </div>
+
+              <ol class="timeline" aria-label="Paradas en CABA">
+
+                <!-- Constitución — nodo enriquecido -->
+                <li class="timeline-item timeline-item--start" aria-label="Parada inicial: Constitución">
+                  <div class="timeline-marker timeline-marker--primary" aria-hidden="true">
+                    <i data-lucide="map-pin"></i>
+                  </div>
+                  <div class="timeline-content">
+                    <div class="node-card" role="region" aria-labelledby="node-title">
+
+                      <div class="node-card__header">
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                          <span id="node-title" class="node-card__name">
+                            <i data-lucide="map-pin" aria-hidden="true"></i>
+                            Constitución
+                          </span>
+                          <span class="node-card__darsena">Dársena 14</span>
+                        </div>
+                        <span class="badge bg-success node-status-badge" role="status" aria-label="Estado: Operando Normal">
+                          <i data-lucide="circle-check" aria-hidden="true"></i>
+                          Operando Normal
+                        </span>
+                      </div>
+
+                      <div class="node-card__accessibility" aria-label="Servicios de accesibilidad">
+                        <span class="node-acc-item" title="Rampa de acceso disponible">
+                          <i data-lucide="accessibility" aria-hidden="true"></i>
+                          Rampa
+                        </span>
+                        <span class="node-acc-item" title="Espacio para silla de ruedas">
+                          <i data-lucide="armchair" aria-hidden="true"></i>
+                          Silla de ruedas
+                        </span>
+                      </div>
+
+                      <p class="node-card__connections">
+                        <i data-lucide="git-merge" aria-hidden="true"></i>
+                        Conexión con <strong>Línea C</strong> (subte) y <strong>Tren Roca</strong>
+                      </p>
+
+                    </div>
+                  </div>
+                </li>
+
+                <li class="timeline-item" aria-label="Parada: Centro — Plaza Congreso">
+                  <div class="timeline-marker" aria-hidden="true"><i data-lucide="circle"></i></div>
+                  <div class="timeline-content">
+                    <p class="timeline-stop__name">Centro — Plaza Congreso</p>
+                    <p class="timeline-stop__street">Av. Rivadavia y Av. Callao</p>
+                  </div>
+                </li>
+
+                <li class="timeline-item" aria-label="Parada: Recoleta / Barrio Norte">
+                  <div class="timeline-marker" aria-hidden="true"><i data-lucide="circle"></i></div>
+                  <div class="timeline-content">
+                    <p class="timeline-stop__name">Recoleta / Barrio Norte</p>
+                    <p class="timeline-stop__street">Av. Callao y Av. Las Heras</p>
+                  </div>
+                </li>
+
+                <li class="timeline-item" aria-label="Parada: Plaza Italia — Centro de Transbordo Pacífico">
+                  <div class="timeline-marker" aria-hidden="true"><i data-lucide="circle"></i></div>
+                  <div class="timeline-content">
+                    <p class="timeline-stop__name">Plaza Italia</p>
+                    <p class="timeline-stop__street">Centro de Transbordo Pacífico</p>
+                  </div>
+                </li>
+
+                <li class="timeline-item" aria-label="Parada: Palermo / Belgrano">
+                  <div class="timeline-marker" aria-hidden="true"><i data-lucide="circle"></i></div>
+                  <div class="timeline-content">
+                    <p class="timeline-stop__name">Palermo / Belgrano</p>
+                    <p class="timeline-stop__street">Av. Santa Fe y Av. Cabildo</p>
+                  </div>
+                </li>
+
+                <li class="timeline-item" aria-label="Parada: Núñez — General Paz">
+                  <div class="timeline-marker timeline-marker--boundary" aria-hidden="true"><i data-lucide="shield-half"></i></div>
+                  <div class="timeline-content">
+                    <p class="timeline-stop__name">Núñez — General Paz</p>
+                    <p class="timeline-stop__street">Av. Cabildo y Av. General Paz · Límite con Provincia</p>
+                  </div>
+                </li>
+
+              </ol>
+
+              <!-- ── TRAMO PROVINCIA ── -->
+              <div class="timeline-zone-label timeline-zone-label--province" aria-label="Tramo Provincia de Buenos Aires">
+                <i data-lucide="trees" aria-hidden="true"></i>
+                Provincia de Buenos Aires — Zona Norte
+              </div>
+
+              <ol class="timeline timeline--province" aria-label="Paradas en Provincia">
+
+                <li class="timeline-item" aria-label="Parada: Vicente López / Olivos">
+                  <div class="timeline-marker" aria-hidden="true"><i data-lucide="circle"></i></div>
+                  <div class="timeline-content">
+                    <p class="timeline-stop__name">Vicente López / Olivos</p>
+                    <p class="timeline-stop__street">Av. Maipú (Ugarte, Paraná)</p>
+                  </div>
+                </li>
+
+                <li class="timeline-item" aria-label="Parada: Martínez">
+                  <div class="timeline-marker" aria-hidden="true"><i data-lucide="circle"></i></div>
+                  <div class="timeline-content">
+                    <p class="timeline-stop__name">Martínez</p>
+                    <p class="timeline-stop__street">Av. Santa Fe (Dardo Rocha, Alvear)</p>
+                  </div>
+                </li>
+
+                <li class="timeline-item" aria-label="Parada: San Isidro Centro">
+                  <div class="timeline-marker" aria-hidden="true"><i data-lucide="circle"></i></div>
+                  <div class="timeline-content">
+                    <p class="timeline-stop__name">San Isidro Centro</p>
+                    <p class="timeline-stop__street">Av. Santa Fe y Márquez · Estación San Isidro</p>
+                  </div>
+                </li>
+
+                <li class="timeline-item timeline-item--end" aria-label="Terminal: Bajo de San Isidro">
+                  <div class="timeline-marker timeline-marker--end" aria-hidden="true">
+                    <i data-lucide="flag"></i>
+                  </div>
+                  <div class="timeline-content">
+                    <p class="timeline-stop__name">Bajo de San Isidro</p>
+                    <p class="timeline-stop__street">Primera Junta y Tiscornia · Terminal</p>
+                  </div>
+                </li>
+
+              </ol>
+
+              <div class="route-card__footer">
+                <span><i data-lucide="clock" aria-hidden="true"></i> ~75 min</span>
+                <span><i data-lucide="milestone" aria-hidden="true"></i> 11 paradas</span>
+                <span><i data-lucide="map" aria-hidden="true"></i> CABA → Prov.</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Mapa del recorrido -->
+        <div class="row mt-4">
+          <div class="col-12">
+            <div class="map-section" aria-labelledby="map-section-title">
+              <div class="map-section__header">
+                <h3 id="map-section-title" class="map-section__title">
+                  <i data-lucide="map" aria-hidden="true"></i>
+                  Mapa del Recorrido Interactivo
+                </h3>
+              </div>
+              <div class="map-embed-wrapper" role="region" aria-label="Mapa del recorrido de la Línea 60">
+                <iframe
+                  src="https://www.google.com/maps/d/u/0/embed?mid=1SVE2uBfzg7L-afT30eHlLErQr57pKpM&ehbc=2E312F&noprof=1"
+                  width="100%"
+                  height="100%"
+                  style="border:0;"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Mapa del recorrido Línea 60 — Constitución a San Isidro"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FRECUENCIAS Y HORARIOS
+    ====================================================== -->
+    <section id="horarios" class="content-section content-section--alt" aria-labelledby="horarios-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="horarios-title" class="section-title">
+            <i data-lucide="calendar-clock" aria-hidden="true"></i>
+            Frecuencias y Horarios
+          </h2>
+        </div>
+
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="schedule-table" aria-label="Horarios Constitución a San Isidro">
+              <caption class="visually-hidden">Horarios de salida desde Constitución hacia San Isidro</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Franja horaria</th>
+                  <th scope="col">Frecuencia</th>
+                  <th scope="col">1.ª salida</th>
+                  <th scope="col">Última salida</th>
+                  <th scope="col">Días</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Madrugada</td>
+                  <td><code>30 min</code></td>
+                  <td><code>00:00</code></td>
+                  <td><code>05:30</code></td>
+                  <td>Todos los días</td>
+                </tr>
+                <tr>
+                  <td>Pico mañana</td>
+                  <td><code>6 min</code></td>
+                  <td><code>06:00</code></td>
+                  <td><code>09:00</code></td>
+                  <td>Lun – Vie</td>
+                </tr>
+                <tr>
+                  <td>Media mañana</td>
+                  <td><code>12 min</code></td>
+                  <td><code>09:00</code></td>
+                  <td><code>12:00</code></td>
+                  <td>Todos los días</td>
+                </tr>
+                <tr>
+                  <td>Mediodía</td>
+                  <td><code>10 min</code></td>
+                  <td><code>12:00</code></td>
+                  <td><code>16:00</code></td>
+                  <td>Todos los días</td>
+                </tr>
+                <tr>
+                  <td>Pico tarde</td>
+                  <td><code>7 min</code></td>
+                  <td><code>16:00</code></td>
+                  <td><code>20:00</code></td>
+                  <td>Lun – Vie</td>
+                </tr>
+                <tr>
+                  <td>Noche</td>
+                  <td><code>15 min</code></td>
+                  <td><code>20:00</code></td>
+                  <td><code>23:30</code></td>
+                  <td>Todos los días</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         ACCESIBILIDAD
+    ====================================================== -->
+    <section id="accesibilidad" class="content-section" aria-labelledby="acc-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="acc-title" class="section-title">
+            <i data-lucide="accessibility" aria-hidden="true"></i>
+            Accesibilidad
+          </h2>
+          <p class="section-subtitle">Comprometidos con el acceso universal al transporte público.</p>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- Rampas y PMR -->
+          <div class="col-md-4">
+            <div class="acc-card" aria-labelledby="acc-rampas">
+              <div class="acc-card__icon" aria-hidden="true">
+                <i data-lucide="person-standing"></i>
+              </div>
+              <h3 id="acc-rampas" class="acc-card__title">Rampas de acceso</h3>
+              <p class="acc-card__text">El <strong>100%</strong> de las unidades de la Línea 60 cuenta con rampa hidráulica plegable para personas con movilidad reducida (PMR).</p>
+              <span class="acc-badge" aria-label="Cumple norma WCAG 2.1 AA">WCAG 2.1 AA</span>
+            </div>
+          </div>
+
+          <!-- Señalización auditiva -->
+          <div class="col-md-4">
+            <div class="acc-card" aria-labelledby="acc-audio">
+              <div class="acc-card__icon" aria-hidden="true">
+                <i data-lucide="volume-2"></i>
+              </div>
+              <h3 id="acc-audio" class="acc-card__title">Señalización auditiva</h3>
+              <p class="acc-card__text">Anuncio en voz sintética de próximas paradas en <strong>todas las unidades</strong>. Sistema de bocinas de baja frecuencia en puertas.</p>
+              <span class="acc-badge">ISO 21542</span>
+            </div>
+          </div>
+
+          <!-- Alto contraste / visual -->
+          <div class="col-md-4">
+            <div class="acc-card" aria-labelledby="acc-visual">
+              <div class="acc-card__icon" aria-hidden="true">
+                <i data-lucide="eye"></i>
+              </div>
+              <h3 id="acc-visual" class="acc-card__title">Señalización visual</h3>
+              <p class="acc-card__text">Cartelería interior en <strong>alto contraste</strong> (ratio ≥ 4.5:1). Pantallas LED con número de línea y destino en letras de 72px mínimo.</p>
+              <span class="acc-badge">Contraste AA</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Banner normativo -->
+        <div class="acc-notice" role="note" aria-label="Información normativa de accesibilidad">
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          <p>
+            Este servicio cumple con la <strong>Ley 24.314</strong> de Accesibilidad para Personas con Movilidad Reducida y las directrices
+            <strong>WCAG 2.1 Nivel AA</strong> del W3C para contenido digital.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="row gy-3 align-items-center">
+        <div class="col-md-6">
+          <p class="footer-brand">
+            <span class="brand-badge brand-badge--sm" aria-hidden="true">60</span>
+            Línea 60 · TripGo Metro
+          </p>
+          <p class="footer-copy">© 2025 TripGo Metro — Centro Inteligente de Transporte</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <nav aria-label="Links del pie de página">
+            <a href="#" class="footer-link">Términos de uso</a>
+            <a href="#" class="footer-link">Privacidad</a>
+            <a href="#accesibilidad" class="footer-link">Accesibilidad</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Inicializar iconos Lucide -->
+  <script>lucide.createIcons();</script>
+
+  <!-- Lógica principal -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
